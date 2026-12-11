@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: travel_agency_db
+    environment:
+      POSTGRES_DB: travel_agency
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      # files run in alphabetical order on first start: 01_schema -> 02_functions -> 03_views -> 04_seed
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - ./queries:/queries:ro
